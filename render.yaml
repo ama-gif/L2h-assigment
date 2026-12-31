@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: company-intelligence-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install . && python -m playwright install --with-deps chromium
+    startCommand: uvicorn app.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+      - key: DATABASE_URL
+        fromDatabase:
+          name: company-intelligence-db
+          property: connectionString
+      - key: GOOGLE_SHEET_ID
+        sync: false
+      - key: GOOGLE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: RUN_TOKEN
+        generateValue: true
+      - key: PUBLIC_RUN_ENABLED
+        value: "false"
+
+databases:
+  - name: company-intelligence-db
+    plan: free

@@ -1,0 +1,1 @@
+"""Public company signal collectors."""

@@ -1,0 +1,1 @@
+"""Company-intelligence application."""

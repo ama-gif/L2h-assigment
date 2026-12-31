@@ -1,0 +1,14 @@
+fastapi<1,>=0.115
+feedparser<7,>=6.0
+google-genai<2,>=1.0
+gspread<7,>=6.1
+httpx<1,>=0.27
+playwright<2,>=1.48
+pydantic<3,>=2.8
+psycopg[binary]<4,>=3.2
+sqlalchemy<3,>=2.0
+uvicorn[standard]<1,>=0.30
+
+[dev]
+pytest<9,>=8.0
+ruff<1,>=0.6
